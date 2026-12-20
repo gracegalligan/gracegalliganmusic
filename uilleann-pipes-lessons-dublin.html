@@ -272,18 +272,29 @@ footer{background:var(--green);color:rgba(251,248,242,.78);padding:2.4rem clamp(
 <nav id="nav">
   <a href="/" class="logo">Grace <i>Galligan</i></a>
   <ul class="nav-links">
-    <li><a href="/#lessons">Lessons</a></li>
+    <li class="has-sub"><a href="/#lessons" aria-haspopup="true">Lessons ▾</a><div class="subm"><a href="/harp-lessons-dublin.html">Harp</a><a href="/uilleann-pipes-lessons-dublin.html">Uilleann pipes</a><a href="/singing-lessons-dublin.html">Singing</a><a href="/piano-lessons-dun-laoghaire.html">Piano</a><a href="/irish-flute-lessons-dublin.html">Irish flute</a><a href="/low-whistle-lessons-dublin.html">Low whistle</a><a href="/tin-whistle-lessons-dublin.html">Tin whistle</a><a href="/ceachtanna-ceoil-tri-ghaeilge.html">Lessons through Irish</a></div></li>
     <li><a href="/#about">About</a></li>
     <li><a href="/performance.html">Performance</a></li>
     <li><a href="/gift-vouchers.html">Gift vouchers</a></li>
     <li><a href="#book" class="nav-book">Book a lesson</a></li>
   </ul>
+<style>
+.has-sub{position:relative}
+.subm{display:none;position:absolute;top:100%;left:-1rem;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-lg);padding:.5rem;min-width:220px;z-index:60}
+.subm a{display:block;padding:.55rem .8rem;border-radius:8px;white-space:nowrap}
+.subm a:hover{background:var(--warm)}
+.has-sub:hover .subm,.has-sub:focus-within .subm{display:block}
+.drawer .dh{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin:.4rem 0 .2rem}
+.drawer a.sub{padding-left:1rem;font-size:.95em}
+</style>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
 <div class="drawer" id="drawer">
-  <a href="/#lessons">Lessons</a>
+  <p class="dh">Lessons</p>
+  <a href="/harp-lessons-dublin.html" class="sub">Harp</a><a href="/uilleann-pipes-lessons-dublin.html" class="sub">Uilleann pipes</a><a href="/singing-lessons-dublin.html" class="sub">Singing</a><a href="/piano-lessons-dun-laoghaire.html" class="sub">Piano</a><a href="/irish-flute-lessons-dublin.html" class="sub">Irish flute</a><a href="/low-whistle-lessons-dublin.html" class="sub">Low whistle</a><a href="/tin-whistle-lessons-dublin.html" class="sub">Tin whistle</a><a href="/ceachtanna-ceoil-tri-ghaeilge.html" class="sub">Lessons through Irish</a>
   <a href="/#about">About</a>
   <a href="/performance.html">Performance</a>
+  <a href="/gift-vouchers.html">Gift vouchers</a>
   <a href="#book" class="b">Book a lesson</a>
 </div>
 <header id="book" style="padding:6.6rem clamp(1.2rem,5vw,4rem) clamp(2.5rem,5vw,4rem);position:relative;background:linear-gradient(170deg,var(--bone) 0%,var(--warm) 100%)">
@@ -358,9 +369,7 @@ footer{background:var(--green);color:rgba(251,248,242,.78);padding:2.4rem clamp(
   <div class="wrap" style="text-align:center">
     <span class="label rv">Watch Grace play</span>
     <h2 class="rv">Hear what you'll <em>learn to play.</em></h2>
-    <div class="rv" style="max-width:340px;margin:1.6rem auto 0;border-radius:16px;overflow:hidden;aspect-ratio:9/16;box-shadow:var(--sh-lg);background:#fff">
-      <iframe src="https://www.youtube-nocookie.com/embed/z-myTIFtzrI" title="Grace Galligan plays the uilleann pipes" loading="lazy" allowfullscreen style="width:100%;height:100%;border:0"></iframe>
-    </div>
+    <div class="rv" style="display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;margin-top:1.6rem"><div style="flex:1 1 260px;max-width:340px;border-radius:16px;overflow:hidden;aspect-ratio:9/16;box-shadow:var(--sh-lg);background:#fff"><iframe src="https://www.youtube-nocookie.com/embed/z-myTIFtzrI" title="Grace Galligan plays the uilleann pipes" loading="lazy" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div></div>
   </div>
 </section>
 <section id="faq" style="background:var(--bone-2)">

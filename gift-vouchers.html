@@ -12,6 +12,9 @@
 <meta property="og:description" content="Give the gift of music lessons. One-to-one harp, uilleann pipes, singing, piano, flute and whistle lessons, online or in person in Dún Laoghaire. Single lessons and packs of five.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gracegalliganmusic.com/gift-vouchers.html">
+<meta property="og:image" content="https://gracegalliganmusic.com/grace-galligan-tin-whistle-uilleann-pipes.jpg">
+<meta name="twitter:image" content="https://gracegalliganmusic.com/grace-galligan-tin-whistle-uilleann-pipes.jpg">
+<link rel="canonical" href="https://gracegalliganmusic.com/gift-vouchers.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232F5D4C'/%3E%3Cpath d='M8 26h16M12 26V16M16 26V12M20 26V8' stroke='%23D9A14E' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it for children?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Most of my students aged 5 and up start with the 30-minute lesson."}}, {"@type": "Question", "name": "Can I buy for someone who lives abroad?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Online lessons work well from anywhere in the world."}}]}</script>
@@ -292,9 +295,76 @@ footer{background:var(--green);color:rgba(251,248,242,.78);padding:2.4rem clamp(
   </div>
 </header>
 
+
+<section id="build" style="padding-bottom:1rem">
+  <div class="wrap" style="max-width:720px">
+    <span class="label rv">Build your own voucher</span>
+    <h2 class="rv">Choose how many <em>lessons.</em></h2>
+    <div class="vb rv">
+      <p class="vb-q">Lesson length</p>
+      <div class="vb-len" role="radiogroup">
+        <button type="button" class="vb-opt on" data-len="30" data-price="30">30 minutes · €30</button>
+        <button type="button" class="vb-opt" data-len="60" data-price="60">60 minutes · €60</button>
+      </div>
+      <p class="vb-q">Number of lessons</p>
+      <div class="vb-count">
+        <button type="button" class="vb-step" id="vbMinus" aria-label="One fewer lesson">−</button>
+        <span id="vbNum" aria-live="polite">1</span>
+        <button type="button" class="vb-step" id="vbPlus" aria-label="One more lesson">+</button>
+      </div>
+      <p class="vb-tip">Buy 5 or more lessons and save 10%.</p>
+      <div class="vb-total">
+        <span>Total</span>
+        <b id="vbTotal">€30</b>
+        <small id="vbSave"></small>
+      </div>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap"><a id="vbBuy" class="btn btn-solid" target="_blank" rel="noopener" href="#">Order on WhatsApp</a><a id="vbMail" class="btn btn-line" href="#">Order by email</a></div>
+      <p class="vb-tip" style="color:var(--text-3);font-weight:400;margin:1rem 0 0">Grace will reply with payment details and send your voucher by email.</p>
+    </div>
+  </div>
+</section>
+<style>
+.vb{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(1.3rem,4vw,2rem);box-shadow:var(--sh-lg);margin-top:1.4rem}
+.vb-q{font-weight:700;font-size:.9rem;margin:0 0 .6rem;color:var(--text)}
+.vb-len{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.vb-opt{flex:1;min-width:150px;padding:.85rem 1rem;border-radius:12px;border:1.5px solid var(--line);background:var(--bone);font:inherit;font-size:.98rem;cursor:pointer;color:var(--text)}
+.vb-opt.on{border-color:var(--green);background:var(--warm);font-weight:700}
+.vb-count{display:flex;align-items:center;gap:1.2rem;margin-bottom:.6rem}
+.vb-step{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--bone);font-size:1.5rem;cursor:pointer;color:var(--text)}
+#vbNum{font-family:Fraunces,serif;font-size:2.2rem;min-width:2.5ch;text-align:center}
+.vb-tip{font-size:.9rem;color:var(--brass);font-weight:700;margin-bottom:1.2rem}
+.vb-total{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:1.1rem;margin-bottom:1.2rem}
+.vb-total b{font-family:Fraunces,serif;font-size:2.6rem;font-weight:400}
+.vb-total small{color:var(--green);font-weight:700}
+</style>
+<script>
+(function(){
+  var len=30, price=30, n=1, MAX=20;
+  var num=document.getElementById('vbNum'), tot=document.getElementById('vbTotal'),
+      save=document.getElementById('vbSave'), buy=document.getElementById('vbBuy');
+  function update(){
+    var full=price*n, disc=n>=5?Math.round(full*0.10):0, total=full-disc;
+    num.textContent=n; tot.textContent='€'+total;
+    save.textContent=disc?('You save €'+disc):'';
+    var msg="Hi Grace, I'd like to buy a gift voucher for "+n+" x "+len+"-minute lesson"+(n>1?"s":"")+" (€"+total+").";
+    buy.href='https://wa.me/353862314660?text='+encodeURIComponent(msg);
+    document.getElementById('vbMail').href='mailto:graceegalligan@gmail.com?subject='+encodeURIComponent('Gift voucher order')+'&body='+encodeURIComponent(msg);
+  }
+  document.querySelectorAll('.vb-opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.vb-opt').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on'); len=+b.dataset.len; price=+b.dataset.price; update();
+    });
+  });
+  document.getElementById('vbMinus').addEventListener('click',function(){if(n>1){n--;update();}});
+  document.getElementById('vbPlus').addEventListener('click',function(){if(n<MAX){n++;update();}});
+  update();
+})();
+</script>
+
 <section>
   <div class="wrap">
-    <span class="label rv">Single lessons</span>
+    <span class="label rv">Or pick a popular voucher</span>
     <h2 class="rv">Choose a <em>voucher.</em></h2>
     <div class="opts rv" style="margin-bottom:3rem">
         <a class="opt" href="https://wa.me/353862314660?text=I%27d%20like%20to%20buy%20a%2030-minute%20lesson%20gift%20voucher%20%28%E2%82%AC30%29" target="_blank" rel="noopener">
